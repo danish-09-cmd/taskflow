@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import Board from './components/Board.jsx';
+import { NoResultsIllustration } from './components/EmptyStateIllustration.jsx';
 import FilterBar from './components/FilterBar.jsx';
 import Icon from './components/Icon.jsx';
+import Logo from './components/Logo.jsx';
 import StatsBar from './components/StatsBar.jsx';
 import TaskModal from './components/TaskModal.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
@@ -62,8 +64,8 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="#main" aria-label="TaskFlow home">
-          <span className="brand-mark"><span /><span /><span /></span>
-          <span>taskflow</span>
+          <Logo className="brand-mark" />
+          <span>TaskFlow</span>
         </a>
         <div className="topbar-right">
           <span className="topbar-divider" aria-hidden="true" />
@@ -114,7 +116,13 @@ export default function App() {
             onDelete={confirmDelete}
             dragDisabled={hasFilters}
           />
-          {hasFilters && filteredTasks.length === 0 && <p className="no-results" role="status">No tasks match those filters. Try adjusting your search.</p>}
+          {hasFilters && filteredTasks.length === 0 && (
+            <div className="no-results" role="status">
+              <NoResultsIllustration />
+              <p>No matching tasks</p>
+              <span>Try another title, priority, or tag.</span>
+            </div>
+          )}
         </section>
         <footer className="page-footer"><span>Made for focused work.</span><span>Tip: press <kbd>/</kbd> to search or <kbd>Ctrl / ⌘ N</kbd> to add a task.</span></footer>
       </main>

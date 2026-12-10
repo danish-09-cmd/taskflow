@@ -2,9 +2,9 @@ import { initialTasks } from '../data/initialTasks.js';
 import { useLocalStorage } from './useLocalStorage.js';
 
 export const columns = [
-  { id: 'todo', title: 'To Do', color: 'blue' },
-  { id: 'progress', title: 'In Progress', color: 'amber' },
-  { id: 'done', title: 'Done', color: 'green' },
+  { id: 'todo', title: 'To Do', color: 'blue', icon: 'circle' },
+  { id: 'progress', title: 'In Progress', color: 'amber', icon: 'loader' },
+  { id: 'done', title: 'Done', color: 'green', icon: 'checkCircle' },
 ];
 
 const createId = () => globalThis.crypto?.randomUUID?.() ?? `task-${Date.now()}-${Math.random().toString(16).slice(2)}`;

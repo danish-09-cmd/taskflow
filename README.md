@@ -19,16 +19,17 @@ TaskFlow is a focused Kanban-style project board for organizing day-to-day work.
 - React 18 and JavaScript
 - Vite
 - Plain CSS with custom properties
+- `lucide-react`
 - `@hello-pangea/dnd`
 - Browser `localStorage`
 
-## Screenshot
+## Screenshots
 
-Add a screenshot of the board here, for example:
+Add captures to `/screenshots/` when available:
 
-```md
-![TaskFlow board](./screenshots/taskflow-board.png)
-```
+- Light mode: `screenshots/light-mode.png`
+- Dark mode: `screenshots/dark-mode.png`
+- Mobile view: `screenshots/mobile-view.png`
 
 ## Setup
 
@@ -50,6 +51,7 @@ src/
   main.jsx       React entry point
   styles.css     Theme variables, layout, and responsive styles
 index.html       Vite document shell
+screenshots/     Placeholder capture list for light, dark, and mobile views
 vite.config.js   Vite and React plugin setup
 ```
 

@@ -61,7 +61,7 @@ export default function TaskModal({ open, task, initialStatus, onClose, onSave }
           <span className="eyebrow">TASK DETAILS</span>
           <h2 id="task-dialog-title">{task ? 'Edit task' : 'Create a task'}</h2>
         </div>
-        <button className="icon-button" type="button" onClick={onClose} aria-label="Close task form"><Icon name="close" /></button>
+        <button className="icon-button" type="button" onClick={onClose} aria-label="Close task form" title="Close task form"><Icon name="close" /></button>
       </div>
       <form onSubmit={handleSubmit} noValidate>
         <label className="form-field">

@@ -1,19 +1,20 @@
 import { Draggable, Droppable } from '@hello-pangea/dnd';
 import Icon from './Icon.jsx';
 import TaskCard from './TaskCard.jsx';
+import { EmptyColumnIllustration } from './EmptyStateIllustration.jsx';
 
 const emptyMessages = {
-  todo: 'Nothing on the list yet. Add a task to get started.',
-  progress: 'Work in progress will show up here.',
-  done: 'Finished tasks will land here.',
+  todo: 'Create your first task to get started.',
+  progress: 'Move a task here when work begins.',
+  done: 'Completed tasks will appear here.',
 };
 
 export default function Column({ column, tasks, onAdd, onEdit, onDelete, dragDisabled }) {
   return (
-    <section className={`board-column column-${column.color}`} aria-labelledby={`heading-${column.id}`}>
+    <section className={`board-column column-${column.color} column-${column.id}`} aria-labelledby={`heading-${column.id}`}>
       <header className="column-header">
         <div className="column-title-group">
-          <span className="column-dot" aria-hidden="true" />
+          <Icon name={column.icon} size={17} className="column-status-icon" />
           <h2 id={`heading-${column.id}`}>{column.title}</h2>
           <span className="column-count" aria-label={`${tasks.length} tasks`}>{tasks.length}</span>
         </div>
@@ -29,10 +30,11 @@ export default function Column({ column, tasks, onAdd, onEdit, onDelete, dragDis
             {...provided.droppableProps}
             aria-label={`${column.title} tasks`}
           >
-            {tasks.length === 0 && (
+            {tasks.length === 0 && !dragDisabled && (
               <div className="empty-state">
-                <span className="empty-icon" aria-hidden="true"><Icon name="plus" size={17} /></span>
-                <p>{emptyMessages[column.id]}</p>
+                <EmptyColumnIllustration />
+                <p>No tasks here yet</p>
+                <span className="empty-hint">{emptyMessages[column.id]}</span>
                 <button type="button" onClick={() => onAdd(column.id)}>Add a task</button>
               </div>
             )}
